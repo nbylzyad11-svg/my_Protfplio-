@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ziad Nabil - Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+:root {
+  --bg-dark: #0b1120;
+  --card-bg: #111827;
+  --primary-cyan: #00e5ff;
+  --primary-grad: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  --text-white: #fff;
+  --text-gray: #9ca3af;
+  --border-color: #1f2937;
+}
+
+body.light-mode {
+  --bg-dark: #f3f4f6;
+  --card-bg: #ffffff;
+  --text-white: #111827;
+  --text-gray: #4b5563;
+  --border-color: #e5e7eb;
+}
+
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Tajawal', sans-serif;}
+body {background:var(--bg-dark); color:var(--text-white); line-height:1.6; scroll-behavior:smooth; transition: background 0.3s, color 0.3s; overflow-x: hidden;}
+a {text-decoration:none; transition:0.3s;}
+
+header {display:flex; justify-content:space-between; align-items:center; padding:20px 8%; position:sticky; top:0; background:rgba(7,9,14,0.9); backdrop-filter:blur(10px); z-index:1000; border-bottom:1px solid var(--border-color); transition: background 0.3s;}
+body.light-mode header { background: rgba(255, 255, 255, 0.9); }
+
+.logo {font-size:24px; font-weight:bold; background:var(--primary-grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
+nav ul {display:flex; list-style:none; gap:30px; align-items: center;}
+nav ul li a {color:var(--text-white); font-weight:500;}
+nav ul li a:hover {color:#a855f7;}
+
+#theme-toggle { background: transparent; border: 1px solid var(--border-color); color: var(--text-white); padding: 8px 12px; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+#theme-toggle:hover { border-color: var(--primary-cyan); color: var(--primary-cyan); }
+
+section {padding:80px 8%; min-height:100vh; display:flex; flex-direction:column; justify-content:center;}
+.section-title {text-align:center; margin-bottom:60px;}
+.section-title h2 {font-size:2.5rem; color: var(--text-white); margin-bottom:10px; display:inline-block; position:relative; padding-bottom:10px;}
+.section-title h2::after {content:''; display:block; width:60px; height:3px; background: var(--primary-cyan); position:absolute; bottom:0; left:50%; transform:translateX(-50%); border-radius:3px;}
+.section-title p {color:var(--text-gray); margin-top:10px;}
+
+/* HERO */
+.hero-container {display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; width:100%;}
+
+.circle-frame {width:350px; height:350px; border-radius:50%; border:2px solid #3f3f46; padding:10px; background:radial-gradient(circle, rgba(139,92,246,0.1), transparent); transition:0.5s;}
+.circle-frame:hover {border-color: var(--primary-cyan); box-shadow:0 0 20px rgba(0,229,255,0.2);}
+.circle-frame img {width:100%; height:100%; border-radius:50%; object-fit:cover;}
+
+.hero-text h1 {font-size:3rem; margin-bottom:20px;}
+
+/* ✨ Typing Effect */
+#typing-name {
+  background: var(--primary-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  border-right: 2px solid var(--primary-cyan);
+  padding-right: 5px;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+.hero-text h1 span {background:var(--primary-grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
+
+.hero-text p {color:var(--text-gray); margin-bottom:30px; max-width:500px; font-size:1.1rem;}
+
+.hero-btns {display:flex; gap:15px; margin-bottom:40px;}
+
+.btn-main {background:var(--primary-grad); border:none; padding:12px 25px; color:white; border-radius:8px; font-weight:bold; cursor:pointer; transition:0.3s;}
+
+.btn-sec {background:transparent; border:1px solid #3f3f46; padding:12px 25px; color:var(--text-white); border-radius:8px; cursor:pointer; transition:0.3s; display: flex; align-items: center; gap: 8px;}
+
+.btn-sec:hover {border-color: var(--primary-cyan); color: var(--primary-cyan);}
+
+/* ABOUT */
+.about-container {display:grid; gap:25px; max-width:1000px; margin:0 auto;}
+.about-card {background: var(--card-bg); padding: 30px; border-radius: 20px; border: 1px solid var(--border-color);}
+.about-card h3 {color:#a855f7; margin-bottom:15px; font-size: 1.5rem; display:flex; align-items:center; gap:10px;}
+.about-grid {display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+.about-sub-card {background: rgba(255,255,255,0.02); padding:25px; border-radius:15px; border:1px solid var(--border-color); transition:0.3s;}
+body.light-mode .about-sub-card { background: #f9fafb; }
+.about-sub-card:hover {border-color: var(--primary-cyan); transform: translateY(-5px);}
+.about-sub-card h4 {color: var(--text-white); margin-bottom:15px; display:flex; align-items:center; gap:10px; font-size:1.2rem;}
+.about-sub-card h4 i {color: var(--primary-cyan);}
+.about-sub-card ul {list-style:none;}
+.about-sub-card ul li {color: var(--text-gray); margin-bottom:10px; display:flex; align-items:center; gap:10px;}
+.about-sub-card ul li i {font-size:0.8rem; color:#a855f7;}
+
+/* SERVICES */
+.services-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px; max-width:1200px; margin:0 auto;}
+.service-card {background:var(--card-bg); padding:30px; border-radius:15px; border:1px solid var(--border-color); transition:0.3s; text-align:center; display:flex; flex-direction:column; align-items:center;}
+.service-card:hover {transform: translateY(-5px); border-color: var(--primary-cyan); box-shadow:0 10px 30px rgba(0,229,255,0.1);}
+.service-icon {font-size:2.5rem; color: var(--primary-cyan); margin-bottom:25px;}
+.service-card h3 {color: var(--text-white); margin-bottom:15px; font-size:1.3rem;}
+.service-card p {color: var(--text-gray); font-size:0.95rem; line-height:1.6; margin:0;}
+
+/* PROJECTS */
+.projects-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:30px; max-width:1200px; margin:0 auto;}
+.project-card {background: var(--card-bg); border-radius:20px; overflow:hidden; border:1px solid var(--border-color); transition:0.4s;}
+.project-card:hover {transform: translateY(-10px); border-color:#00e5ff; box-shadow:0 15px 40px rgba(0,229,255,0.15);}
+.project-img {height:200px; overflow:hidden;}
+.project-img img {width:100%; height:100%; object-fit:cover; transition:0.4s;}
+.project-card:hover img {transform: scale(1.1);}
+.project-content {padding:25px; text-align:center;}
+.tags {display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:20px;}
+.tags span {background: rgba(168,85,247,0.1); color:#a855f7; padding:5px 12px; border-radius:20px; font-size:0.8rem;}
+.project-btn {display:inline-block; margin:5px; padding:10px 15px; border-radius:10px; border:1px solid rgba(168,85,247,0.3); color:#a855f7; font-weight:bold; transition:0.3s;}
+.project-btn:hover {background:#a855f7; color:white;}
+
+/* CONTACT */
+.contact-container {display:grid; grid-template-columns:1fr 1fr; gap:40px; max-width:1200px; margin:0 auto;}
+.contact-form {background:var(--card-bg); padding:30px; border-radius:20px; border:1px solid var(--border-color); display:flex; flex-direction:column; align-items:center; gap:20px;}
+.form-group {margin-bottom:20px; width:100%; max-width:400px;}
+.form-group label {display:block; margin-bottom:8px; color:var(--text-gray);}
+.form-group input, .form-group textarea {width:100%; padding:12px; background:rgba(0,0,0,0.2); border:1px solid var(--border-color); border-radius:10px; color:var(--text-white);}
+body.light-mode .form-group input, body.light-mode .form-group textarea { background: #f9fafb; }
+.contact-info {display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+.info-card {background:var(--card-bg); padding:25px; border-radius:20px; text-align:center; border:1px solid var(--border-color); color:var(--text-white); transition:0.3s; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;}
+.info-card i {font-size:2rem;}
+
+/* FOOTER */
+footer { text-align: center; padding: 40px 0; background: var(--bg-dark); border-top: 1px solid var(--border-color); color: var(--text-gray); font-size: 0.95rem; }
+footer span { background: var(--primary-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: bold; }
+
+@media (max-width: 900px) {
+    header { flex-direction: column; padding: 15px; gap: 15px; }
+    nav ul { gap: 15px; flex-wrap: wrap; justify-content: center; }
+    section { padding: 40px 5%; }
+    .hero-container, .contact-container, .about-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero-text h1 { font-size: 2.2rem; }
+    .circle-frame { width: 280px; height: 280px; margin: 0 auto; }
+    .hero-btns { justify-content: center; }
+    .contact-info { grid-template-columns: 1fr; }
+    .services-grid, .projects-grid { grid-template-columns: 1fr; }
+}
+#typing-name {
+  background: var(--primary-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ✨ Cursor قوي */
+.cursor {
+  display: inline-block;
+  margin-left: 5px;
+  color: var(--primary-cyan);
+  animation: blink 0.7s infinite, glow 1.5s ease-in-out infinite, pulse 1s infinite;
+}
+
+/* Blink */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Glow */
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 5px #00e5ff, 0 0 10px #00e5ff;
+  }
+  50% {
+    text-shadow: 0 0 15px #00e5ff, 0 0 25px #00e5ff;
+  }
+}
+
+/* Pulse */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Neon لكل حرف */
+.neon-char {
+  text-shadow: 0 0 5px #a855f7, 0 0 10px #00e5ff;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Ziad Nabil</div>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li>
+        <button id="theme-toggle" title="Toggle Light/Dark Mode">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-container">
+    <div class="hero-text" data-aos="fade-right" data-aos-duration="1000">
+   <h1>
+  Hello, I'm <span id="typing-name"></span><span class="cursor">|</span>
+</h1>
+      <p>AI Software Engineer | Full-Stack Developer | Machine Learning Enthusiast</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-main">Get in Touch</a>
+        <a href="my_CV.pdf" download="Ziad_Nabil_CV.pdf" class="btn-sec">
+          <i class="fa-solid fa-download"></i> Download CV
+        </a>
+      </div>
+    </div>
+    <div class="profile-img-box" data-aos="fade-left" data-aos-duration="1000">
+      <div class="circle-frame">
+        <img src="ziad.jpeg" loading="lazy" alt="Ziad Nabil - AI Engineer">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-title" data-aos="fade-up"><h2>About Me</h2><p>Bridging data science with software development.</p></div>
+  <div class="about-container">
+    <div class="about-card" data-aos="zoom-in" data-aos-delay="200">
+      <h3><i class="fa-solid fa-bullseye"></i> Career Objective</h3>
+      <p>AI Software Engineer focused on building scalable full-stack applications and intelligent systems.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-sub-card" data-aos="fade-up" data-aos-delay="400">
+        <h4><i class="fa-solid fa-graduation-cap"></i> Education</h4>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> 3rd-year AI student at Zagazig University</li>
+          <li><i class="fa-solid fa-check"></i> Front-End Diploma from ITI</li>
+        </ul>
+      </div>
+      <div class="about-sub-card" data-aos="fade-up" data-aos-delay="600">
+        <h4><i class="fa-solid fa-microchip"></i> Skills</h4>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Full-Stack .NET Development</li>
+          <li><i class="fa-solid fa-check"></i> ML Model Deployment & NLP</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-title" data-aos="fade-up">
+    <h2>Services</h2>
+    <p>Technical solutions powered by Artificial Intelligence and Web Development</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card" data-aos="flip-left" data-aos-delay="100">
+        <div class="service-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <h3>Full-Stack Development</h3>
+        <p>End-to-end web applications using .NET technologies and modern front-end frameworks.</p>
+    </div>
+    <div class="service-card" data-aos="flip-left" data-aos-delay="200">
+        <div class="service-icon"><i class="fa-solid fa-brain"></i></div>
+        <h3>Machine Learning</h3>
+        <p>Developing predictive models and intelligent systems using advanced classification algorithms.</p>
+    </div>
+    <div class="service-card" data-aos="flip-left" data-aos-delay="300">
+        <div class="service-icon"><i class="fa-solid fa-database"></i></div>
+        <h3>Database Design</h3>
+        <p>Designing efficient and secure architectures to ensure high performance and data integrity.</p>
+    </div>
+    <div class="service-card" data-aos="flip-left" data-aos-delay="400">
+        <div class="service-icon"><i class="fa-solid fa-paintbrush"></i></div>
+        <h3>UI/UX Design</h3>
+        <p>Creating intuitive user interfaces with a focus on dark-mode aesthetics and minimalism.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-title" data-aos="fade-up"><h2>Projects</h2></div>
+  <div class="projects-grid">
+    <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="project-img"><img src="spam.png" loading="lazy" alt="Spam Detection"></div>
+      <div class="project-content">
+        <h3>SMS Spam Detection</h3>
+        <div class="tags"><span>NLP</span><span>Python</span><span>Naive Bayes</span></div>
+        <p style="color: var(--text-gray); font-size: 0.9rem; margin-top: 10px;">A system to classify messages as Spam or Ham using Natural Language Processing.</p>
+        <a href="https://spamproject-wxrrfefuu5kbelyfxb4bfd.streamlit.app" target="_blank" rel="noopener noreferrer" class="project-btn">Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="project-img"><img src="heart.png" loading="lazy" alt="Heart Disease Prediction"></div>
+      <div class="project-content">
+        <h3>Heart Disease Prediction</h3>
+        <div class="tags"><span>ML</span><span>Random Forest</span><span>Streamlit</span></div>
+        <p style="color: var(--text-gray); font-size: 0.9rem; margin-top: 10px;">Web application for predicting heart disease risks with high accuracy.</p>
+        <a href="https://heartdiseaseproject-wvtmm2wppsikqx5etx9f6l.streamlit.app/" target="_blank" rel="noopener noreferrer" class="project-btn">Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-aos="fade-up" data-aos-delay="300">
+      <div class="project-img"><img src="Fraud Detection.png" loading="lazy" alt="Fraud Detection"></div>
+      <div class="project-content">
+        <h3>Fraud Detection System</h3>
+        <div class="tags"><span>ML</span><span>LightGBM</span><span>Streamlit</span></div>
+        <p style="color: var(--text-gray); font-size: 0.9rem; margin-top: 10px;">Real-time fraud detection using financial transaction patterns and Big Data.</p>
+        <a href="https://fraud-detection-system-ceaqvfuxhhdzgcaegmjsuf.streamlit.app/" target="_blank" rel="noopener noreferrer" class="project-btn">Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-aos="fade-up" data-aos-delay="400">
+      <div class="project-img"><img src="Smart Clinic.png" loading="lazy" alt="Smart Clinic ERP"></div>
+      <div class="project-content">
+        <h3>Smart Clinic System</h3>
+        <div class="tags"><span>HealthTech</span><span>Enterprise ERP</span><span>Dark UI</span></div>
+        <p style="color: var(--text-gray); font-size: 0.9rem; margin-top: 10px;">A comprehensive medical management system for clinics and hospitals.</p>
+        <a href="https://drive.google.com/file/d/1bRSPKk57XhvfZJjAxzUVLcyG4i_Q6KL3/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="project-btn">Live Demo</a>
+      </div>
+    </div>
+
+    <div class="project-card" data-aos="fade-up" data-aos-delay="500">
+      <div class="project-img"><img src="Student.png" loading="lazy" alt="Software Architecture"></div>
+      <div class="project-content">
+        <h3>Student Management System</h3>
+        <div class="tags"><span>Backend Dev</span><span>.NET</span><span>SQL Server</span></div>
+        <p style="color: var(--text-gray); font-size: 0.9rem; margin-top: 10px;">Scalable enterprise resource planning interface with real-time analytics.</p>
+        <a href="https://github.com/nbylzyad11-svg/StudentManagement-CSharp-SQL#" target="_blank" rel="noopener noreferrer" class="project-btn">View Code</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-title" data-aos="fade-up"><h2>Contact Me</h2></div>
+  <div class="contact-container">
+   <form class="contact-form" action="https://formspree.io/f/xaqlzzra" method="POST" data-aos="fade-right">
+  <div class="form-group">
+    <label>Name</label>
+    <input type="text" name="name" required minlength="3">
+  </div>
+
+  <div class="form-group">
+    <label>Email</label>
+    <input type="email" name="email" required>
+  </div>
+
+  <div class="form-group">
+    <label>Message</label>
+    <textarea name="message" rows="5" required minlength="10"></textarea>
+  </div>
+
+  <button type="submit" class="btn-main">Send Message</button>
+</form>
+    <div class="contact-info" data-aos="fade-left">
+      <div class="info-card"><i class="fa-brands fa-whatsapp"></i><h4>WhatsApp</h4><a href="https://wa.me/201050768551" target="_blank" rel="noopener noreferrer" class="project-btn">Chat Now</a></div>
+      <div class="info-card"><i class="fa-brands fa-facebook"></i><h4>Facebook</h4><a href="https://www.facebook.com/share/1DgWHCf24R/" target="_blank" rel="noopener noreferrer" class="project-btn">Visit Profile</a></div>
+      <div class="info-card"><i class="fa-brands fa-linkedin"></i><h4>LinkedIn</h4><a href="https://www.linkedin.com/in/ziad-nabil-dev" target="_blank" rel="noopener noreferrer" class="project-btn">Visit Profile</a></div>
+      <div class="info-card"><i class="fa-brands fa-github"></i><h4>GitHub</h4><a href="https://github.com/nbylzyad11-svg" target="_blank" rel="noopener noreferrer" class="project-btn">View Repos</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 <span>Ziad Nabil</span>. All rights reserved.</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+// AOS Init (آمن)
+if (typeof AOS !== "undefined") {
+    AOS.init({
+        once: false,
+        duration: 800
+    });
+}
+
+
+// Smooth Scroll (محمي من الأخطاء)
+document.querySelectorAll('nav ul li a').forEach(link => {
+    link.addEventListener('click', (e) => {
+
+        const href = link.getAttribute('href');
+
+        if (href && href.startsWith('#')) {
+            e.preventDefault();
+
+            const target = document.querySelector(href);
+
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+    });
+});
+
+
+// Dark / Light Mode (محسن وآمن)
+const themeToggle = document.getElementById('theme-toggle');
+const themeIcon = document.getElementById('theme-icon');
+const body = document.body;
+
+// تحميل الوضع المحفوظ
+const savedTheme = localStorage.getItem('theme');
+
+if (savedTheme === 'light') {
+    body.classList.add('light-mode');
+
+    if (themeIcon) {
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+    }
+}
+
+// حماية من null
+if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+
+        body.classList.toggle('light-mode');
+
+        const isLight = body.classList.contains('light-mode');
+
+        if (themeIcon) {
+            themeIcon.classList.toggle('fa-sun', isLight);
+            themeIcon.classList.toggle('fa-moon', !isLight);
+        }
+
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    });
+}
+
+
+// ✨ Typing Effect (إضافة جديدة)
+const text = "Ziad Nabil";
+let index = 0;
+const speed = 120;
+
+function typeEffect() {
+    const target = document.getElementById("typing-name");
+
+    if (!target) return;
+
+    if (index === 0) {
+        target.textContent = "";
+    }
+
+    if (index < text.length) {
+        target.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, speed);
+    }
+}
+
+// تشغيل بعد تحميل الصفحة
+document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(typeEffect, 300);
+});
+</script>
+</body>
+</html>
